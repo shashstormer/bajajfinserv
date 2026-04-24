@@ -12,10 +12,16 @@ const EMAIL_ID = process.env.EMAIL_ID;
 const ROLL_NUMBER = process.env.ROLL_NUMBER;
 const PORT = process.env.PORT;
 
+const path = require('path');
+
 if (!USER_ID || !EMAIL_ID || !ROLL_NUMBER || !PORT) {
     console.error("Missing ENV:", { USER_ID: !!USER_ID, EMAIL_ID: !!EMAIL_ID, ROLL_NUMBER: !!ROLL_NUMBER, PORT: !!PORT });
     process.exit(1);
 }
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, '../index.html'));
+});
 
 app.post('/bfhl', (req, res) => {
     try {
