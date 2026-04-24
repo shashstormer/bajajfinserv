@@ -3,16 +3,16 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://bajajapi.shashstorm.in/bfhl";
 
-const Node = ({ label, children }) => (
+const Node = ({ label, tree }) => (
   <div className="ml-6 border-l-2 border-indigo-400/30 pl-4 my-2">
     <div className="flex items-center gap-2">
       <div className="w-2 h-2 rounded-full bg-indigo-500" />
       <span className="font-mono font-bold text-indigo-200">{label}</span>
     </div>
-    {Object.entries(children).map(([child, sub]) => (
-      <Node key={child} label={child} children={sub} />
+    {tree && Object.entries(tree).map(([child, sub]) => (
+      <Node key={child} label={child} tree={sub} />
     ))}
   </div>
 );
@@ -123,7 +123,7 @@ export default function Home() {
                           ) : (
                             <div className="bg-slate-950/50 p-4 rounded-lg overflow-x-auto">
                               <div className="text-indigo-400 font-mono mb-2">ROOT: {h.root}</div>
-                              <Node label={h.root} children={h.tree[h.root]} />
+                              <Node label={h.root} tree={h.tree[h.root]} />
                             </div>
                           )}
                         </div>
