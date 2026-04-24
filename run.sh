@@ -1,7 +1,7 @@
 #!/bin/bash
 
 cleanup() {
-    echo "Stopping servers..."
+    echo "Stopping backend..."
     kill $(jobs -p)
     exit
 }
@@ -17,17 +17,17 @@ npm start &
 BACKEND_PID=$!
 cd ..
 
-echo "Setting up Frontend..."
+echo "Building Static Frontend..."
 cd frontend
 npm install
-npm run dev -- -p 3001 &
-FRONTEND_PID=$!
+npm run build
 cd ..
 
 echo "--------------------------------------------------"
 echo "Backend running on http://localhost:5005"
-echo "Frontend running on http://localhost:3001"
-echo "Press Ctrl+C to stop both servers."
+echo "Frontend built to static folder: frontend/out"
+echo "Nginx should serve the 'out' directory."
+echo "Press Ctrl+C to stop the backend."
 echo "--------------------------------------------------"
 
 wait
